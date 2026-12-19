@@ -1,0 +1,22 @@
+name: Import Chess Reviewer 1.5
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Import version 1.5
+        run: |
+          git fetch https://github.com/Jaydemodz/Chess-Reviewer-.git refs/tags/build-34
+          git checkout -B v1.5-base FETCH_HEAD
+          git push origin v1.5-base
